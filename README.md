@@ -8,6 +8,8 @@
   <a href="https://sharing-123.github.io/slowsiren/"><img src="https://img.shields.io/badge/Live-3D_page-d3a557?style=for-the-badge&labelColor=0d1117" alt="Live 3D page"></a>
   <a href="https://colab.research.google.com/github/sharing-123/slowsiren/blob/main/slowsiren.ipynb"><img src="https://img.shields.io/badge/Open_in-Colab-d3a557?style=for-the-badge&labelColor=0d1117&logo=googlecolab&logoColor=d3a557" alt="Open the notebook in Colab"></a>
   <a href="https://github.com/sharing-123/slowsiren/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/sharing-123/slowsiren/ci.yml?branch=main&style=for-the-badge&label=Tests&labelColor=0d1117&color=3f6b8f" alt="Tests"></a>
+  <a href="https://pypi.org/project/slowsiren/"><img src="https://img.shields.io/pypi/v/slowsiren?style=for-the-badge&label=PyPI&labelColor=0d1117&color=d3a557" alt="slowsiren on PyPI"></a>
+  <a href="https://doi.org/10.5281/zenodo.25680631"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25680631-3f6b8f?style=for-the-badge&labelColor=0d1117" alt="DOI 10.5281/zenodo.25680631"></a>
   <a href="https://osf.io/hmsvr"><img src="https://img.shields.io/badge/OSF-hmsvr-3f6b8f?style=for-the-badge&labelColor=0d1117" alt="Registration on OSF"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-3f6b8f?style=for-the-badge&labelColor=0d1117" alt="MIT licence"></a>
 </p>
@@ -167,9 +169,9 @@ pytest
 <tr>
 <td width="68%">
 
-Rafi MA. Slow Siren, splitting the added minutes of an emergency response. Version 0.1.0. 2026. https://github.com/sharing-123/slowsiren
+Rafi MA. Slow Siren, splitting the added minutes of an emergency response. Version 0.1.0. Zenodo. 2026. https://doi.org/10.5281/zenodo.25680631
 
-GitHub offers the same entry under *Cite this repository*.
+That DOI always leads to the newest version. GitHub offers the same entry under *Cite this repository*. The study is registered as [10.17605/OSF.IO/HMSVR](https://doi.org/10.17605/OSF.IO/HMSVR).
 
 The records belong to the open data portals of [New York City](https://data.cityofnewyork.us/d/76xm-jjuj), [Los Angeles](https://data.lacity.org/d/n44u-wxe4), [Cincinnati](https://data.cincinnati-oh.gov/d/vnsz-a3wp) and [San Francisco](https://data.sfgov.org/d/nuek-vuh3). ZIP code outlines come from [NYC Open Data](https://data.cityofnewyork.us/d/pri4-ifjk). The body and the heart are from the [HuBMAP Human Reference Atlas](https://humanatlas.io/3d-reference-library), CC BY 4.0, simplified and recoloured. The molecule is the ATP entry of the [RCSB Protein Data Bank](https://www.rcsb.org/ligand/ATP). The page uses [three.js](https://threejs.org/), Bodoni Moda and Figtree, whose licences are in [docs/vendor](docs/vendor).
 

@@ -9,6 +9,14 @@ authors:
 repository-code: "https://github.com/sharing-123/slowsiren"
 url: "https://sharing-123.github.io/slowsiren/"
 license: MIT
+doi: 10.5281/zenodo.25680631
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25680632
+    description: "Version 0.1.0"
+  - type: doi
+    value: 10.17605/OSF.IO/HMSVR
+    description: "Registration of the study"
 version: 0.1.0
 date-released: 2026-12-27
 keywords: [out-of-hospital cardiac arrest, emergency medical services, response time, ambulance, decomposition, open data]
