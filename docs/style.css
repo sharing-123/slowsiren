@@ -1,0 +1,42 @@
+@font-face { font-family: "Bodoni Moda"; font-weight: 500; font-display: swap; src: url(vendor/fonts/bodoni-moda-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "Bodoni Moda"; font-style: italic; font-weight: 500; font-display: swap; src: url(vendor/fonts/bodoni-moda-latin-500-italic.woff2) format("woff2"); }
+@font-face { font-family: Figtree; font-weight: 400; font-display: swap; src: url(vendor/fonts/figtree-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: Figtree; font-weight: 500; font-display: swap; src: url(vendor/fonts/figtree-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: Figtree; font-weight: 600; font-display: swap; src: url(vendor/fonts/figtree-latin-600-normal.woff2) format("woff2"); }
+:root { --ink: #090b0e; --bone: #ece5d6; --muted: #98a3ae; --brass: #d3a557; --steel: #8fb8dc; }
+* { box-sizing: border-box; }
+html { background: var(--ink); color: var(--bone); font: 400 17px/1.55 Figtree, sans-serif; }
+body { margin: 0; overflow-x: clip; }
+#gl { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+header { position: fixed; left: 64px; top: 40px; z-index: 3; } header a { font: 500 23px "Bodoni Moda", serif; color: var(--bone); text-decoration: none; }
+em { font-style: italic; color: var(--brass); }
+#panel { position: fixed; top: 0; bottom: 0; width: 38vw; display: flex; flex-direction: column; justify-content: center; z-index: 2; pointer-events: none; }
+#panel.left { left: 64px; } #panel.right { right: 84px; width: 36vw; }
+h1 { font: 500 clamp(56px, 7.4vw, 132px)/0.94 "Bodoni Moda", serif; letter-spacing: -0.025em; margin: 0 0 26px; }
+h2 { font: 500 clamp(32px, 3.95vw, 70px)/1.04 "Bodoni Moda", serif; letter-spacing: -0.018em; margin: 0 0 22px; text-wrap: balance; }
+#panel p { margin: 0 0 18px; color: #cbd0d4; max-width: 27em; font-size: clamp(16px, 1.45vw, 24px); line-height: 1.5; }
+#panel a { pointer-events: auto; color: var(--brass); text-underline-offset: 5px; margin-right: 1.4em; }
+.brass { color: var(--brass); } .steel { color: var(--steel); }
+#tags { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+#tags .t { position: absolute; left: 0; top: 0; opacity: 0; font: 500 19px Figtree, sans-serif; white-space: nowrap; text-shadow: 0 0 12px #090b0e, 0 0 4px #090b0e; }
+#tags .big { font: 500 32px "Bodoni Moda", serif; } #tags .small { font-size: 15px; color: var(--muted); }
+#panel form { pointer-events: auto; margin: 4px 0 0; }
+#panel input { font: 400 17px Figtree, sans-serif; color: var(--bone); background: #11161cd9; border: 0; border-bottom: 1px solid var(--brass); padding: 12px 4px; width: min(100%, 330px); }
+#panel input::placeholder { color: #93a0ac; } #panel input:focus-visible, #rail button:focus-visible, a:focus-visible { outline: 2px solid var(--brass); outline-offset: 4px; }
+#panel output { display: block; min-height: 30px; margin-top: 14px; } output span, #tip span { margin-left: 12px; white-space: nowrap; }
+#tip { position: fixed; left: 0; top: 0; z-index: 5; pointer-events: none; padding: 10px 16px; background: #0e1217f2; border-left: 2px solid var(--brass); font-size: 16px; }
+#hand { position: fixed; left: -13px; top: -13px; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--bone); background: #ece5d626; z-index: 6; pointer-events: none; }
+#rail { position: fixed; right: 26px; top: 50%; transform: translateY(-50%); z-index: 4; display: grid; gap: 2px; }
+#rail button { all: unset; cursor: pointer; display: flex; flex-direction: row-reverse; align-items: center; gap: 12px; padding: 8px 4px; } #rail i { width: 16px; height: 1px; background: var(--muted); transition: 0.3s; }
+#rail .on i { background: var(--brass); width: 30px; height: 2px; } #rail span { font-size: 14px; color: var(--bone); background: #0e1217e6; padding: 3px 10px; opacity: 0; transition: opacity 0.25s; } #rail button:hover span, #rail button:focus-visible span { opacity: 1; }
+footer { position: fixed; left: 64px; bottom: 34px; z-index: 3; font-size: 13px; color: #8a96a1; } footer a { color: inherit; } footer.right { left: auto; right: 84px; } [hidden] { display: none !important; }
+.plain, body.plain #panel { position: static; width: auto; max-width: 42em; margin: 12vh auto; padding: 0 24px; display: block; } body.plain #panel section { margin-bottom: 72px; } body.plain #gl, body.plain #scroll, body.plain #rail, body.plain form { display: none; } body.plain header, body.plain footer { position: static; padding: 30px 24px 0; max-width: 42em; margin: auto; }
+body.banner header, body.banner #rail, body.banner footer { display: none; }
+body.banner #panel { inset: 0; width: 100%; justify-content: flex-end; align-items: center; text-align: center; padding-bottom: 26px; background: linear-gradient(#090b0e00 52%, #090b0ee0 88%); }
+body.banner h1 { font-size: 112px; margin: 0 0 4px; } body.banner #panel p { font-size: 23px; max-width: none; margin: 0; }
+body.day #panel { background: linear-gradient(#e6e0d200 52%, #e6e0d2e8 88%); } body.day h1 { color: #14181f; } body.day #panel p { color: #3b444d; } body.day em { color: #8c6322; }
+@media (max-width: 820px) {
+  html { font-size: 16px; } header { left: 24px; top: 22px; } header a { font-size: 20px; } footer { display: none; } #rail { right: 8px; } #rail span { display: none; } #rail i { width: 9px; } #rail .on i { width: 16px; }
+  #panel.left, #panel.right { left: 0; right: 0; width: 100%; padding: 0 36px 36px 24px; justify-content: flex-end; background: linear-gradient(#090b0e00 48%, #090b0ef2 68%); }
+  h1 { font-size: 62px; margin-bottom: 14px; } h2 { font-size: 31px; margin-bottom: 12px; } #panel p { margin-bottom: 10px; } #tags .t { font-size: 14px; } #tags .big { font-size: 21px; } #tags .small { font-size: 12px; }
+}
