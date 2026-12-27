@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+title: "Slow Siren, splitting the added minutes of an emergency response"
+message: "Please cite this repository and the city data portals it draws on."
+type: software
+authors:
+  - given-names: Muhammad Allam
+    family-names: Rafi
+    orcid: "https://orcid.org/0009-0000-3771-4486"
+repository-code: "https://github.com/sharing-123/slowsiren"
+url: "https://sharing-123.github.io/slowsiren/"
+license: MIT
+version: 0.1.0
+date-released: 2026-12-27
+keywords: [out-of-hospital cardiac arrest, emergency medical services, response time, ambulance, decomposition, open data]

@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling", "hatch-fancy-pypi-readme"]
+build-backend = "hatchling.build"
+
+[project]
+name = "slowsiren"
+version = "0.1.0"
+description = "Splits a change in response time between two periods into dispatch, travel and case mix, from any dispatch CSV."
+dynamic = ["readme"]
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Muhammad Allam Rafi" }]
+dependencies = ["numpy>=1.26", "pandas>=2.2"]
+keywords = ["ems", "ambulance", "response-time", "dispatch", "decomposition", "cardiac-arrest", "open-data"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Healthcare Industry",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+
+[project.urls]
+Homepage = "https://sharing-123.github.io/slowsiren/"
+Notebook = "https://colab.research.google.com/github/sharing-123/slowsiren/blob/main/slowsiren.ipynb"
+Source = "https://github.com/sharing-123/slowsiren"
+Issues = "https://github.com/sharing-123/slowsiren/issues"
+Changelog = "https://github.com/sharing-123/slowsiren/blob/main/CHANGELOG.md"
+
+[project.scripts]
+slowsiren = "slowsiren.cli:main"
+
+[project.optional-dependencies]
+test = ["pytest", "pytest-xdist"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/README.md", "/LICENSE", "/CHANGELOG.md"]
+
+# PyPI cannot resolve relative links or draw mermaid, so both are replaced at build time.
+[tool.hatch.metadata.hooks.fancy-pypi-readme]
+content-type = "text/markdown"
+fragments = [{ path = "README.md" }]
+substitutions = [
+  { pattern = '(?s)```mermaid.*?```', replacement = 'There is a [diagram](https://github.com/sharing-123/slowsiren#how-the-split-works) of the steps on GitHub.' },
+  { pattern = 'href="#', replacement = 'href="https://github.com/sharing-123/slowsiren#' },
+  { pattern = """(src|srcset)=(["'])(?!https?:)""", replacement = '\1=\2https://github.com/sharing-123/slowsiren/raw/main/' },
+  { pattern = """href=(["'])(?!https?:|#)""", replacement = 'href=\1https://github.com/sharing-123/slowsiren/blob/main/' },
+  { pattern = '\]\((?!https?:|#)', replacement = '](https://github.com/sharing-123/slowsiren/blob/main/' },
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 160
+lint.ignore = ["E731"]

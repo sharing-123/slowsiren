@@ -1,0 +1,31 @@
+{
+  "title": "Slow Siren, splitting the added minutes of an emergency response",
+  "upload_type": "software",
+  "description": "<p>A Python package that splits a change in emergency response time into dispatch, turnout, driving and case mix, with the protocol, scripts and aggregate results of a study of recognised cardiac arrest in New York City, Cincinnati and Los Angeles, 2019 to 2026.</p>",
+  "creators": [
+    {
+      "name": "Rafi, Muhammad Allam",
+      "orcid": "0009-0000-3771-4486"
+    }
+  ],
+  "license": "MIT",
+  "version": "0.1.0",
+  "keywords": [
+    "out-of-hospital cardiac arrest",
+    "emergency medical services",
+    "response time",
+    "ambulance",
+    "decomposition",
+    "open data"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://osf.io/hmsvr",
+      "relation": "isDocumentedBy"
+    },
+    {
+      "identifier": "https://sharing-123.github.io/slowsiren/",
+      "relation": "isDocumentedBy"
+    }
+  ]
+}
