@@ -30,7 +30,7 @@ md("## 1. Set up")
 code(f"""try:
     import slowsiren
 except ImportError:
-    %pip install -q git+{REPO}
+    %pip install -q slowsiren
     import slowsiren
 
 import http.client

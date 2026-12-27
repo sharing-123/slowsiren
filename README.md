@@ -25,7 +25,7 @@
 ## Install
 
 ```bash
-pip install git+https://github.com/sharing-123/slowsiren
+pip install slowsiren
 ```
 
 Give it a table with one row per call and a column for each time stamp.
