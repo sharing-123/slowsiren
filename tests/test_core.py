@@ -39,7 +39,6 @@ def test_split_is_exact_and_reverses():
 
 
 def test_matches_a_hand_calculation():
-    # weights 0.8/0.2 then 0.5/0.5, means 100/300 then 120/360
     d = pd.concat([calls(2019, 8, 0, 100, "a"), calls(2019, 2, 0, 300, "b", 1), calls(2026, 5, 0, 120, "a", 2), calls(2026, 5, 0, 360, "b", 3)])
     s = split(d, S, 2019, 2026, by=["zone"], months=range(1, 13), reps=0).stages[1]
     assert s["within"] == pytest.approx(0.65 * 20 + 0.35 * 60) and s["mix"] == pytest.approx(-0.3 * 110 + 0.3 * 330)

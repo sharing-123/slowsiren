@@ -18,12 +18,11 @@ R = ROOT / "research" / "results"
 I, L, X = (json.loads((R / f"{n}.json").read_text()) for n in ("internal", "terkunci", "eksplorasi"))
 ci = lambda d, k=1: [round(k * d[x], 4) for x in ("est", "lo", "hi")]
 
-# A shape for every ZIP code, on a plane that is 10 units wide.
 geo = {f["properties"]["modzcta"]: shape(f["geometry"]) for f in json.loads(Path(sys.argv[1]).read_text())["features"] if f["properties"]["modzcta"] != "99999"}
 table = pd.read_csv(R / "zip.csv", dtype={"zip": str}).set_index("zip")
 x0, x1 = min(g.bounds[0] for g in geo.values()), max(g.bounds[2] for g in geo.values())
 y0, y1 = min(g.bounds[1] for g in geo.values()), max(g.bounds[3] for g in geo.values())
-k, squeeze = 10 / (x1 - x0), 1 / 0.7585  # one degree of latitude is longer than one of longitude at 40.7 north
+k, squeeze = 10 / (x1 - x0), 1 / 0.7585
 zips = []
 for z, g in sorted(geo.items()):
     g = g.simplify(0.0006)
@@ -54,7 +53,6 @@ evidence = {
 }
 (ROOT / "docs" / "evidence.json").write_text(json.dumps(evidence, separators=(",", ":")))
 
-# The glyphs that stand in the scenes, in the JSON format of three.js.
 font = TTFont(ROOT / "docs/vendor/fonts/bodoni-moda-latin-700-normal.woff2")
 glyphs, cmap, out = font.getGlyphSet(), font.getBestCmap(), {}
 for ch in "0123456789+−>. sOctNovDecA":

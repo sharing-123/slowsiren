@@ -154,7 +154,7 @@ The [repository]({REPO}) holds the protocol, the code and every estimate.""")
 nb = nf.v4.new_notebook(cells=cells, metadata={"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}, "language_info": {"name": "python"}, "colab": {"name": "slowsiren.ipynb", "toc_visible": True}})
 for i, cell in enumerate(nb.cells):
     cell["id"] = f"cell-{i:02d}"
-if "--local" in sys.argv:  # before the repository is public, read the files from this folder
+if "--local" in sys.argv:
     originals = [c.source for c in nb.cells]
     for c in nb.cells:
         if c.cell_type == "code":
